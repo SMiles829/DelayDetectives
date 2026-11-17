@@ -42,7 +42,9 @@ for file in files:
     df = df.dropna(subset=["ARR_DEL15"])
 
     # Only use 2024 data
-    df["FL_DATE"] = pd.to_datetime(df["FL_DATE"])
+    df["FL_DATE"] = pd.to_datetime(
+        df["FL_DATE"], format="%m/%d/%Y %I:%M:%S %p"
+    )
     df = df[df["FL_DATE"].dt.year == 2024]
 
     # Remove columns used only for filtering
