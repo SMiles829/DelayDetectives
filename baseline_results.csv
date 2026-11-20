@@ -1,0 +1,2 @@
+Model,Training Samples,Threshold,Precision,Recall,F1
+Logistic Regression,100000,0.3,0.20071225322988281,0.5343575205415801,0.2918147523001787

@@ -1,0 +1,2 @@
+Model,Test Samples,Threshold,Accuracy,Precision,Recall,F1
+Histogram Gradient Boosting,1156765,0.25,0.6046223736022441,0.23145296571895566,0.5183531531010832,0.32001439189058595
