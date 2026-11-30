@@ -1,0 +1,92 @@
+{
+  "selection_rule": "Highest September-October average precision; F1 breaks ties",
+  "threshold_rule": "Maximum September-October F1; highest threshold breaks ties",
+  "selected": {
+    "Model": "more_regularization",
+    "Training Samples": 500000,
+    "Validation Samples": 1186776,
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 100,
+    "l2_regularization": 10.0,
+    "Iterations Run": 300,
+    "Fit Seconds": 212.82845189998625,
+    "Threshold": 0.2244246609295662,
+    "Precision": 0.19334282196266944,
+    "Recall": 0.6160062580504762,
+    "F1": 0.2943115429901001,
+    "Accuracy": 0.5767912394588364,
+    "True Negatives": 579788,
+    "False Positives": 436967,
+    "False Negatives": 65287,
+    "True Positives": 104734,
+    "Average Precision": 0.21197333170219645,
+    "F1 at 0.25": 0.2936718575128705
+  },
+  "reference": {
+    "Model": "reference_original_settings",
+    "Training Samples": 100000,
+    "Validation Samples": 1186776,
+    "max_iter": 100,
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 0.0,
+    "Iterations Run": 100,
+    "Fit Seconds": 27.820308199967258,
+    "Threshold": 0.23554328868684282,
+    "Precision": 0.1939759673119189,
+    "Recall": 0.6042312420230442,
+    "F1": 0.29367396906663923,
+    "Accuracy": 0.5836038140306175,
+    "True Negatives": 589875,
+    "False Positives": 426880,
+    "False Negatives": 67289,
+    "True Positives": 102732,
+    "Average Precision": 0.20887213540895716,
+    "F1 at 0.25": 0.2930523411142062
+  },
+  "split_counts": {
+    "train_available": 4621726,
+    "train_sample": 500000,
+    "reference_sample": 100000,
+    "validation": 1186776
+  },
+  "sample_counts_by_month": {
+    "1": 56744,
+    "2": 55368,
+    "3": 63292,
+    "4": 62268,
+    "5": 65280,
+    "6": 65304,
+    "7": 66368,
+    "8": 65376
+  },
+  "files": {
+    "train": [
+      "flights_2024_01.csv",
+      "flights_2024_02.csv",
+      "flights_2024_03.csv",
+      "flights_2024_04.csv",
+      "flights_2024_05.csv",
+      "flights_2024_06.csv",
+      "flights_2024_07.csv",
+      "flights_2024_08.csv"
+    ],
+    "validation": [
+      "flights_2024_09.csv",
+      "flights_2024_10.csv"
+    ],
+    "test": [
+      "flights_2024_11.csv",
+      "flights_2024_12.csv"
+    ]
+  },
+  "seed": 42,
+  "threads": 4,
+  "sklearn_version": "1.9.1",
+  "early_stopping": "10% internal Jan-Aug holdout, log-loss, patience 10",
+  "validation_delay_rate": 0.14326292409014002,
+  "validation_ap_change_vs_reference": 0.0031011962932392945
+}

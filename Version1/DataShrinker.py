@@ -2,8 +2,9 @@
 from pathlib import Path
 import pandas as pd
 
-RAW_FOLDER = Path("data/raw")
-OUTPUT = Path("data/processed/flights_2024_sample.csv")
+DATA_ROOT = Path(__file__).resolve().parent.parent / "Data" / "2024"
+RAW_FOLDER = DATA_ROOT / "raw"
+OUTPUT = DATA_ROOT / "processed" / "flights_2024_sample.csv"
 SAMPLE_SIZE = 100_000
 
 columns = [

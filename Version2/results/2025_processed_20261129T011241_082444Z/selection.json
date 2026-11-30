@@ -1,0 +1,101 @@
+{
+  "data_file": "C:\\Users\\sethl\\OneDrive\\Desktop\\CS4347\\DelayDetectives\\Data\\2025\\processed\\flights_2025_sample.csv",
+  "data_sha256": "0461ae26a336e721143f5f6062ca244b7143f267cd30494bf829ccabcd602cdb",
+  "source_code_sha256": "a133fd269435ac70f0dce074573ebe3f62d32c550ecaa7d3b4e139dfde801e4a",
+  "shared_code_sha256": "147ed95abbf37d0bba5e024d3c45e03d696af5a1a799e1f3eaa66c241728d778",
+  "dataset_rows": 1200000,
+  "nonmissing_numeric_values": 16800000,
+  "split_months": {
+    "training": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation": [
+      9,
+      10
+    ],
+    "test": [
+      11,
+      12
+    ]
+  },
+  "split_rows": {
+    "training": 800000,
+    "validation": 200000,
+    "test": 200000
+  },
+  "feature_names": {
+    "schedule_only": [
+      "carrier",
+      "origin",
+      "destination",
+      "month",
+      "day_of_month",
+      "day_of_week",
+      "scheduled_departure",
+      "scheduled_arrival",
+      "scheduled_duration",
+      "distance"
+    ],
+    "gate_departure_model": [
+      "carrier",
+      "origin",
+      "destination",
+      "month",
+      "day_of_month",
+      "day_of_week",
+      "scheduled_departure",
+      "scheduled_arrival",
+      "scheduled_duration",
+      "distance",
+      "departure_late",
+      "departure_delay"
+    ],
+    "gate_logistic_regression": [
+      "carrier",
+      "origin",
+      "destination",
+      "month",
+      "day_of_month",
+      "day_of_week",
+      "scheduled_departure",
+      "scheduled_arrival",
+      "scheduled_duration",
+      "distance",
+      "departure_late",
+      "departure_delay"
+    ]
+  },
+  "thresholds": {
+    "always_on_time": 1.0,
+    "departure_15_minute_rule": 0.5,
+    "schedule_only": 0.21446450916703358,
+    "gate_departure_model": 0.417378701233138,
+    "gate_logistic_regression": 0.4514350617094798
+  },
+  "selected_model_per_stage": {
+    "before_departure": "schedule_only",
+    "gate_departure": "gate_departure_model"
+  },
+  "model_settings": {
+    "max_iter": 180,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 100,
+    "learning_rate": 0.08,
+    "l2_regularization": 5.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "sklearn_version": "1.9.1",
+  "history_features": "None; processed 2025 data only",
+  "threshold_rule": "Maximum validation F1; ties use higher threshold",
+  "selection_rule": "Validation average precision; F1 breaks ties",
+  "eligibility": "Inherited from DataShrinker: cancelled/diverted excluded; processed CSV omits flags",
+  "evaluation_note": "Retrospective calendar-month split; full August and October included. Previously examined test months, not an untouched holdout. Monthly exports do not establish real-time label availability."
+}

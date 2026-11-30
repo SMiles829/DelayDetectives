@@ -3,7 +3,8 @@ from pathlib import Path
 import pandas as pd
 
 # Find the 2024 flight datasets
-RAW_FOLDER = Path("Data/raw")
+ROOT = Path(__file__).resolve().parent
+RAW_FOLDER = ROOT.parent / "Data" / "2024" / "raw"
 
 files = sorted(RAW_FOLDER.glob("flights_2024_*.csv"))
 
@@ -95,7 +96,7 @@ plt.xlabel("Flight Status")
 plt.ylabel("Number of Flights")
 
 # Save the graph
-plt.savefig("january_flight_delays.png", bbox_inches="tight")
+plt.savefig(ROOT / "january_flight_delays.png", bbox_inches="tight")
 
 # Display the graph
 plt.close()
@@ -133,7 +134,7 @@ plt.ylabel("Delayed Flights (%)")
 plt.xticks(rotation=45)
 plt.tight_layout()
 
-plt.savefig("airline_delay_rates.png")
+plt.savefig(ROOT / "airline_delay_rates.png")
 plt.close()
 
 # Analyze flight delays across all 12 months
@@ -184,7 +185,7 @@ plt.xticks(range(1, 13))
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
 
-plt.savefig("monthly_delay_rates.png")
+plt.savefig(ROOT / "monthly_delay_rates.png")
 plt.close()
 
 # Analyze delays by scheduled departure hour
@@ -221,7 +222,7 @@ plt.xticks(range(0, 24))
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
 
-plt.savefig("departure_hour_delays.png")
+plt.savefig(ROOT / "departure_hour_delays.png")
 plt.close()
 
 # Verify dataset size for the ML project

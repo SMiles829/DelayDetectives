@@ -302,7 +302,7 @@ def run_experiment(args):
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=ROOT / "Data" / "raw")
+    parser.add_argument("--data-dir", type=Path, default=ROOT.parent / "Data" / "2024" / "raw")
     parser.add_argument("--train-samples", type=int, default=500_000, help="Jan-Aug sample size; 0 uses all cleaned training flights")
     parser.add_argument("--reference-samples", type=int, default=100_000)
     parser.add_argument("--batch-size", type=int, default=5_000)

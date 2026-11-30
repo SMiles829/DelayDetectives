@@ -1,0 +1,118 @@
+{
+  "selected": {
+    "Model": "with_history",
+    "Training Samples": 100000,
+    "Validation Samples": 1186776,
+    "Fit Seconds": 21.873473200015724,
+    "max_iter": 100,
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 0.0,
+    "Threshold": 0.23145486851008137,
+    "Precision": 0.19621541124461042,
+    "Recall": 0.5920680386540487,
+    "F1": 0.294748985797505,
+    "Accuracy": 0.5940927352760756,
+    "True Negatives": 604391,
+    "False Positives": 412364,
+    "False Negatives": 69357,
+    "True Positives": 100664,
+    "Average Precision": 0.21191579928088414,
+    "F1 at 0.25": 0.2939838524310314
+  },
+  "validation_models": [
+    {
+      "Model": "schedule_only",
+      "Training Samples": 100000,
+      "Validation Samples": 1186776,
+      "Fit Seconds": 23.423262000025716,
+      "max_iter": 100,
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "Threshold": 0.23866426213727115,
+      "Precision": 0.1957952868934168,
+      "Recall": 0.5776168826203821,
+      "F1": 0.2924563840732816,
+      "Accuracy": 0.5995984077871477,
+      "True Negatives": 613382,
+      "False Positives": 403373,
+      "False Negatives": 71814,
+      "True Positives": 98207,
+      "Average Precision": 0.20860339188603005,
+      "F1 at 0.25": 0.2919835913473086
+    },
+    {
+      "Model": "with_history",
+      "Training Samples": 100000,
+      "Validation Samples": 1186776,
+      "Fit Seconds": 21.873473200015724,
+      "max_iter": 100,
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "Threshold": 0.23145486851008137,
+      "Precision": 0.19621541124461042,
+      "Recall": 0.5920680386540487,
+      "F1": 0.294748985797505,
+      "Accuracy": 0.5940927352760756,
+      "True Negatives": 604391,
+      "False Positives": 412364,
+      "False Negatives": 69357,
+      "True Positives": 100664,
+      "Average Precision": 0.21191579928088414,
+      "F1 at 0.25": 0.2939838524310314
+    }
+  ],
+  "selection_rule": "Validation average precision; validation F1 breaks ties. Reference is eligible.",
+  "threshold_rule": "Maximum validation F1, highest threshold on exact ties",
+  "training_counts": {
+    "before_embargo": 4621726,
+    "available": 4605455,
+    "excluded_by_embargo": 16271,
+    "sample": 100000
+  },
+  "history_features": [
+    "HIST_AIRLINE_RATE",
+    "HIST_AIRLINE_LOG_COUNT",
+    "HIST_ORIGIN_RATE",
+    "HIST_ORIGIN_LOG_COUNT",
+    "HIST_DEST_RATE",
+    "HIST_DEST_LOG_COUNT",
+    "HIST_ROUTE_RATE",
+    "HIST_ROUTE_LOG_COUNT"
+  ],
+  "history_lag_days": 2,
+  "training_label_cutoff": "2024-08-30",
+  "history_smoothing": 50.0,
+  "history_cold_start_prior": 0.2,
+  "history_policy": "Training rows use earlier training dates only. Both model fitting and frozen history honor the label-availability embargo before September 1; no validation/test outcomes enter history.",
+  "availability_assumption": "Labels available after the configured day lag; publication/actual arrival timestamps are absent from these inputs.",
+  "early_stopping": false,
+  "seed": 42,
+  "sklearn_version": "1.9.1",
+  "files": {
+    "train": [
+      "flights_2024_01.csv",
+      "flights_2024_02.csv",
+      "flights_2024_03.csv",
+      "flights_2024_04.csv",
+      "flights_2024_05.csv",
+      "flights_2024_06.csv",
+      "flights_2024_07.csv",
+      "flights_2024_08.csv"
+    ],
+    "validation": [
+      "flights_2024_09.csv",
+      "flights_2024_10.csv"
+    ],
+    "test": [
+      "flights_2024_11.csv",
+      "flights_2024_12.csv"
+    ]
+  },
+  "evaluation_note": "Existing Nov-Dec holdout has been inspected in earlier experiments; this is not a new untouched test set."
+}
