@@ -23,7 +23,7 @@ From this folder, using Python 3.12 and the original project's monthly datasets:
 
 ```powershell
 python -m pip install -r requirements.txt
-python train_history_model.py --data-dir ../Data/raw
+python train_history_model.py --data-dir ../../Data/2024/raw
 ```
 
 The raw data is not included in this submission. Adjust `--data-dir` if the data is stored elsewhere. The full project retains the exploration scripts, detailed results, and 20 passing automated tests.

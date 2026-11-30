@@ -148,7 +148,7 @@ def run_experiment(args):
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=ROOT / "Data" / "raw")
+    parser.add_argument("--data-dir", type=Path, default=ROOT.parent / "Data" / "2024" / "raw")
     parser.add_argument("--train-samples", type=int, default=100_000, help="Identical sample for both models; 0 uses all Jan-Aug rows")
     parser.add_argument("--history-lag-days", type=int, default=2)
     parser.add_argument("--smoothing", type=float, default=50.0)

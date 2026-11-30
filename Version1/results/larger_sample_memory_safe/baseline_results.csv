@@ -1,0 +1,2 @@
+Model,Training Samples,Validation Samples,Iterations Run,Fit Seconds,Threshold,Precision,Recall,F1,Accuracy,True Negatives,False Positives,False Negatives,True Positives,Average Precision,F1 at 0.25
+logistic_regression,500000,1186776,144,4.518039899994619,0.28678300976753235,0.19644244106765896,0.5905682239252799,0.294818529621615,0.5952563921076934,606027,410728,69612,100409,0.20793790091430905,0.29096348806609806
