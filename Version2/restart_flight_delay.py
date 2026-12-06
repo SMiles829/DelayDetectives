@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 from threadpoolctl import threadpool_limits
+from plot_results import create_graphs
 from flight_utils import (SCHEDULE, DEPARTURE, TARGET, MODEL_SETTINGS,
                             build_model, predict, select_threshold, evaluation_rows)
 
@@ -99,6 +100,7 @@ def run(data_path, output, threads=4):
             data_sha256=hashlib.sha256(data_path.read_bytes()).hexdigest(),
             source_code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             shared_code_sha256=hashlib.sha256((ROOT / "flight_utils.py").read_bytes()).hexdigest(),
+            plot_code_sha256=hashlib.sha256((ROOT / "plot_results.py").read_bytes()).hexdigest(),
             dataset_rows=len(data), nonmissing_numeric_values=numeric_count,
             split_months=SPLIT_MONTHS, split_rows={k: len(v) for k, v in splits.items()},
             feature_names=MODEL_FEATURES, thresholds=thresholds,
@@ -114,6 +116,7 @@ def run(data_path, output, threads=4):
         labels, scores = score_split(splits["test"], models)
         test = pd.DataFrame(evaluation_rows(labels, scores, thresholds))
     test.to_csv(output / "test_metrics.csv", index=False)
+    create_graphs(output)
     print(test[["model", "accuracy", "precision", "recall", "f1"]].to_string(index=False))
     print(f"Results: {output}", flush=True)
     return test
